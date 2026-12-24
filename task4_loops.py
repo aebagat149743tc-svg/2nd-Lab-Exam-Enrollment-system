@@ -69,13 +69,11 @@ while True:
 
         if name in sections[section]:
             print(f"Already enrolled: {name}")
-
         elif len(sections[section]) >= 3:
             print(f"Section {section} is full")
-        
         else:
             sections[section].append(name)
-            print(f"Enrolled: {name} in {section}") 
+            print(f"Enrolled: {name} in {section}")
 
     elif action == "DROP":
         if len(parts) < 3:
@@ -91,30 +89,22 @@ while True:
         else:
             print(f"Not found: {name} in {section}")
 
-
     elif action == "LIST":
         if len(parts) < 2:
             print("Missing details")
             continue
 
         section = parts[1].upper()
-
-        if section not in sections:
-            sections[section] = []
-
-        students = sorted(sections[section])
+        students = sorted(sections.get(section, []))
 
         if len(students) == 0:
             print(f"{section} (0/3): empty")
         else:
-            print(f"{section} ({len(students)}/3): {', '.join(students)}")     
-
+            print(f"{section} ({len(students)}/3): {', '.join(students)}")
 
     elif action == "COUNT":
-        total = sum(len(students) for students in sections.value())
-        print(f"Total enrolled: {total}") 
+        total = sum(len(students) for students in sections.values())
+        print(f"Total enrolled: {total}")
 
     else:
-        print(f"Unknown command: {action}")                                 
-
-
+        print(f"Unknown command: {action}")
