@@ -33,7 +33,6 @@ def letter_grade(avg):
         return "D"
     else:
         return "F"
-    pass
 
 
 def average(scores, drop_lowest=False):
@@ -45,30 +44,29 @@ def average(scores, drop_lowest=False):
     if drop_lowest and len(new_scores) > 1:
         new_scores.remove(min(new_scores))
 
-    return round(sum(new_scores) / len(new_scores), 2)    
-    pass
+    return round(sum(new_scores) / len(new_scores), 2)
 
 
 def format_name(raw):
-    parts = raw.strip().split(",")
+    parts = raw.split(",")
 
-    last = parts[0].strip().title()
-    first = parts[1].strip().title()
+    last = " ".join(parts[0].split()).title()
+    first = " ".join(parts[1].split()).title()
 
     return last + ", " + first
-    pass
 
 
 def student_id(last, first, year, number):
     year_part = str(year)[-2:]
-    initials = last [0].upper() + first[0].upper()
+    initials = last.strip()[0].upper() + first.strip()[0].upper()
     number_part = str(number).zfill(4)
 
     return year_part + "-" + initials + "-" + number_part
+
 
 if __name__ == "__main__":
     print(letter_grade(95))
     print(average([70, 80, 90]))
     print(average([70, 80, 90], drop_lowest=True))
-    print(format_name(" dela CRUZ, juan carlo "))
+    print(format_name("  dela CRUZ,  juan  carlo "))
     print(student_id("Cruz", "Juan", 2026, 7))
